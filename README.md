@@ -118,3 +118,19 @@ uv venv && uv pip install -e ".[test]"
 .venv/bin/pytest tests    # live tests, needs network
 ```
 
+## What each record contains
+
+| Field | Meaning |
+|---|---|
+| `title` | Title |
+| `creator` | Authors, `;` separated |
+| `ispartof` | Journal or newspaper, often with volume, issue and pages |
+| `date` | Publication date |
+| `type` | `book`, `article`, `newspaper_article`, `dissertation`, ... |
+| `source` | Database the record comes from, e.g. Global Newsstream |
+| `recordid` | Primo record id |
+| `fulldisplay_url` | Record page on the NCCU library site |
+| `abstract` | Abstract, when the database provides one |
+
+Any field can be empty.
+
