@@ -133,3 +133,6 @@ uv venv && uv pip install -e ".[test]"
 
 - [nccu-course-mcp](https://github.com/yyu0310/nccu-course-mcp)：查政大課程、檢查衝堂、讀教學大綱。
 
+## 授權
+
+[PolyForm Noncommercial 1.0.0](LICENSE)。個人學習、學術研究等非商業用途可自由使用，不可商用。
