@@ -134,3 +134,10 @@ uv venv && uv pip install -e ".[test]"
 
 Any field can be empty.
 
+## Limitations
+
+- Working papers that only exist on SSRN are not in the catalog.
+- Records come from what NCCU subscribes to. A hit means the library has a
+  record for the item. Some editions or years may still be missing online.
+- Single process rate limit only. Two copies running at once each keep their own limit.
+
