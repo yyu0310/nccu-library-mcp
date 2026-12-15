@@ -1,0 +1,17 @@
+# NCCU Library MCP
+
+> A CLI, a Claude Code skill and an MCP server for searching the NCCU, National Chengchi University, library catalog through its public Primo search, covering books, journal articles, theses and newspaper archives. It returns bibliographic records. Full text needs the user's own NCCU login.
+
+The command line takes `nccu-library search "<words>"` and MCP exposes `search_library`. Both call the same search. Parameters: q, limit from 1 to 50, offset, and sort by rank or date. Each record has title, creator, ispartof, date, type, source, recordid, fulldisplay_url and abstract. Use 3 to 5 words per search and drop "$" signs and numbers from headlines. Built-in rate limit of one request per second. Full text needs the user's own NCCU login.
+
+## Docs
+
+- [README.md](README.md): usage rules, what it's for, search tips, install for Claude Code with the CLI and skill, or for an MCP client
+- [README.zh-TW.md](README.zh-TW.md): Traditional Chinese version of the above
+- [QUERY_GUIDE.md](QUERY_GUIDE.md): how to word searches for books, papers and newspapers
+- [skills/nccu-library/SKILL.md](skills/nccu-library/SKILL.md): the Claude Code skill
+- [AGENTS.md](AGENTS.md): context for AI assistants working on this repo's code
+
+## Optional
+
+- [LICENSE](LICENSE): PolyForm Noncommercial 1.0.0
