@@ -18,6 +18,7 @@ Full text needs the user's own NCCU login.
 - `skills/nccu-library/SKILL.md`: Claude Code skill that teaches the agent to use the CLI.
 - `tests/test_library.py`: live tests, need network.
 - `docs/make_demo.py`: regenerates `docs/demo.png` from a real CLI run.
+- `docs/web-search.png`: the same search on the library website, a logged-out screenshot taken by hand. Retake it together with `demo.png` so the hit counts match.
 
 ## Run / test
 
