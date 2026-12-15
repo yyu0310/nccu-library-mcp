@@ -16,6 +16,10 @@
 
 ![在終端機跑 nccu-library search](docs/demo.png)
 
+同一組關鍵詞在政大圖書館網站查，一樣是 236 筆，前三筆也相同：
+
+![同一組關鍵詞在政大圖書館網站的查詢結果](docs/web-search.png)
+
 ## 用途
 
 | 你想 | 跟 Agent 說，或自己跑 |
