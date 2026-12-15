@@ -37,3 +37,14 @@ This is a personal project with no affiliation to NCCU.
 Open `fulldisplay_url` in your browser, sign in, and use the library's own
 "available online" link to read the full text.
 
+## Search tips
+
+- **Use 3 to 5 English words at a time.** Every word has to match, so a long
+  query drops to 0 hits. When that happens, drop words or try another set.
+  Newspaper headlines are the exception, use 6 to 8 of their words.
+- **Drop `$` signs and numbers from titles.** For "Comcast launches $54.6bn
+  hostile bid for Disney", search "Comcast launches hostile bid Disney". A year
+  you add yourself, like 2004, is fine.
+
+More recipes in [QUERY_GUIDE.md](QUERY_GUIDE.md).
+
