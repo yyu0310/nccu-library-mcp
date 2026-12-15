@@ -48,3 +48,73 @@ Open `fulldisplay_url` in your browser, sign in, and use the library's own
 
 More recipes in [QUERY_GUIDE.md](QUERY_GUIDE.md).
 
+## Install
+
+**Quick start:** paste this to your AI coding agent.
+
+> Set up this tool for me https://github.com/yyu0310/nccu-library-mcp and read its README first
+
+Setup needs no password, so the agent can do every step. The tool
+runs on your own computer, so the claude.ai web app and the mobile app can't use it.
+
+**Step 0: make sure [uv](https://docs.astral.sh/uv/) exists.** Run `uv --version`.
+If it's missing:
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+```
+
+On Windows PowerShell: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`,
+then open a new window.
+
+### Claude Code: CLI and skill
+
+```bash
+uv tool install git+https://github.com/yyu0310/nccu-library-mcp
+mkdir -p ~/.claude/skills/nccu-library
+curl -fsSL https://raw.githubusercontent.com/yyu0310/nccu-library-mcp/main/skills/nccu-library/SKILL.md -o ~/.claude/skills/nccu-library/SKILL.md
+```
+
+Restart Claude Code and ask something like "政大圖書館有沒有收 Duguay 2020 那篇審計外溢的論文".
+The skill tells Claude the `nccu-library` command exists and how to word searches.
+
+Run it yourself:
+
+```bash
+nccu-library search "Comcast Disney hostile bid" --limit 3
+nccu-library search "audit quality spillover" --sort date --offset 10
+nccu-library search "corporate governance" --json
+```
+
+`--limit` takes 1 to 50, `--offset` pages through results, `--sort` is `rank` or
+`date`, `--json` prints the full records, `-v` prints request logs to stderr.
+Update with `uv tool upgrade nccu-library-mcp`.
+
+### Claude Desktop and other MCP clients
+
+Add this to the client's MCP config. For Claude Desktop that's `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "nccu-library": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/yyu0310/nccu-library-mcp", "nccu-library-mcp"]
+    }
+  }
+}
+```
+
+It adds one tool, `search_library`, with the same parameters as the CLI:
+`q`, `limit`, `offset`, `sort`. Tested with the MCP Python SDK client over
+stdio. Claude Desktop should work the same way but hasn't been tested.
+
+### From source
+
+```bash
+git clone https://github.com/yyu0310/nccu-library-mcp && cd nccu-library-mcp
+uv venv && uv pip install -e ".[test]"
+.venv/bin/pytest tests    # live tests, needs network
+```
+
