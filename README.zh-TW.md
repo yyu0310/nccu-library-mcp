@@ -20,6 +20,17 @@
 
 ![同一組關鍵詞在政大圖書館網站的查詢結果](docs/web-search.png)
 
+## 兩種用法
+
+| 你用的工具 | 要裝什麼 | |
+|---|---|---|
+| **Claude Code** | `nccu-library` CLI 加一個 skill | 推薦，不用設定 MCP |
+| Claude Desktop 或其他 MCP 客戶端 | MCP server | 支援本機 MCP 的 AI 都能接 |
+
+Claude Code 會自己跑 CLI，只讀需要的那幾筆。
+skill 讓 Claude 知道有這個指令，問到政大圖書館就會用它。
+兩種用法的步驟都在[安裝](#安裝)。
+
 ## 用途
 
 | 你想 | 跟 Agent 說，或自己跑 |
