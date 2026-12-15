@@ -107,3 +107,19 @@ uv venv && uv pip install -e ".[test]"
 .venv/bin/pytest tests    # 實打圖書館，需要網路
 ```
 
+## 每筆資料有什麼
+
+| 欄位 | 意思 |
+|---|---|
+| `title` | 標題 |
+| `creator` | 作者，用 `;` 分隔 |
+| `ispartof` | 刊名或報名，常附卷期與頁碼 |
+| `date` | 出版日期 |
+| `type` | `book`、`article`、`newspaper_article`、`dissertation` 等 |
+| `source` | 來源資料庫，例如 Global Newsstream |
+| `recordid` | Primo 書目編號 |
+| `fulldisplay_url` | 政大圖書館的書目頁 |
+| `abstract` | 摘要，資料庫有提供才有 |
+
+任何欄位都可能是空的。
+
