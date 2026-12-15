@@ -25,6 +25,11 @@ This is a personal project with no affiliation to NCCU.
 
 ![nccu-library search in a terminal](docs/demo.png)
 
+The same search on the NCCU library website returns the same 236 hits, with
+the same first three records:
+
+![The same search on the NCCU library website](docs/web-search.png)
+
 ## What it's for
 
 | You want to | Ask your agent, or run |
