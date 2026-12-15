@@ -34,3 +34,76 @@
 
 更多查法見 [QUERY_GUIDE.md](QUERY_GUIDE.md)。
 
+## 安裝
+
+**快速開始：** 把這段貼給你的 AI Coding Agent。
+
+> 幫我裝這個工具 https://github.com/yyu0310/nccu-library-mcp ，先讀 README.zh-TW.md
+
+安裝不需要密碼，每一步都可以交給 Agent 做。
+工具跑在你自己的電腦上，claude.ai 網頁版和手機 App 用不了。
+
+**第 0 步：確認有 [uv](https://docs.astral.sh/uv/)。** 跑 `uv --version`，沒有的話：
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+```
+
+Windows PowerShell 跑 `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`，再開一個新視窗。
+
+### Claude Code：CLI＋skill
+
+```bash
+uv tool install git+https://github.com/yyu0310/nccu-library-mcp
+mkdir -p ~/.claude/skills/nccu-library
+curl -fsSL https://raw.githubusercontent.com/yyu0310/nccu-library-mcp/main/skills/nccu-library/SKILL.md -o ~/.claude/skills/nccu-library/SKILL.md
+```
+
+重開 Claude Code，問「政大圖書館有沒有收 Duguay 2020 那篇審計外溢的論文」。
+skill 會告訴 Claude 有 `nccu-library` 這個指令、關鍵詞怎麼下。
+
+自己跑：
+
+```bash
+nccu-library search "Comcast Disney hostile bid" --limit 3
+nccu-library search "audit quality spillover" --sort date --offset 10
+nccu-library search "corporate governance" --json
+```
+
+- `--limit` 一次幾筆，1 到 50
+- `--offset` 翻頁
+- `--sort rank` 依相關度排，`--sort date` 由新到舊
+- `--json` 印完整資料
+- `-v` 把請求紀錄印到 stderr
+
+更新用 `uv tool upgrade nccu-library-mcp`。
+
+### Claude Desktop 與其他 MCP 客戶端
+
+加進客戶端的 MCP 設定，Claude Desktop 是 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "nccu-library": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/yyu0310/nccu-library-mcp", "nccu-library-mcp"]
+    }
+  }
+}
+```
+
+會多一個工具 `search_library`，參數跟 CLI 一樣：`q`、`limit`、`offset`、`sort`。
+
+- 已用 MCP Python SDK 的 stdio 客戶端實測。
+- Claude Desktop 理論上相同，未實測。
+
+### 從原始碼
+
+```bash
+git clone https://github.com/yyu0310/nccu-library-mcp && cd nccu-library-mcp
+uv venv && uv pip install -e ".[test]"
+.venv/bin/pytest tests    # 實打圖書館，需要網路
+```
+
