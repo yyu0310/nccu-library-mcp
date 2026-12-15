@@ -141,3 +141,7 @@ Any field can be empty.
   record for the item. Some editions or years may still be missing online.
 - Single process rate limit only. Two copies running at once each keep their own limit.
 
+## Related
+
+- [nccu-course-mcp](https://github.com/yyu0310/nccu-course-mcp): search NCCU course listings, check timetable conflicts, read syllabi.
+
