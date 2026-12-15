@@ -1,0 +1,39 @@
+{
+ "name": "NCCU Library MCP",
+ "version": "0.1.0",
+ "purpose": "政大圖書館 Primo 書目查詢的 CLI 與 MCP server，讓 AI Agent 或學生查館藏、查論文撞題、找報紙原文。只查書目，不下載全文。",
+ "language": "Python",
+ "license": "PolyForm Noncommercial 1.0.0",
+ "entrypoint": {
+  "cli": "src/nccu_library_mcp/cli.py（指令 nccu-library）",
+  "mcp": "src/nccu_library_mcp/server.py（指令 nccu-library-mcp）"
+ },
+ "runtime": {
+  "python": ">=3.10",
+  "deps": ["mcp>=1.2.0,<2"],
+  "venv": ".venv"
+ },
+ "upstream_api": {
+  "endpoint": "https://nccu.primo.exlibrisgroup.com/primaws/rest/pub/pnxs",
+  "method": "GET",
+  "auth": "none",
+  "returns": "JSON：info.total 與 docs（pnx 書目）",
+  "gotchas": [
+   "每個詞都要出現，3 到 5 個詞最好，6 個以上常 0 筆",
+   "標題帶 $ 與數字會 0 筆",
+   "逗號是 q 參數的分隔符，查詢詞的逗號要換成空白",
+   "館藏書 context 是 L、電子資源是 PC，連結要用每筆自己的 context"
+  ]
+ },
+ "tools": [
+  {
+   "name": "search_library",
+   "cli": "nccu-library search <q> [--limit] [--offset] [--sort rank|date] [--json] [-v]",
+   "args": {"q": "str", "limit": "int 1-50 = 10", "offset": "int >= 0 = 0", "sort": "rank|date = rank"},
+   "returns": "{total, docs:[{title, creator, ispartof, date, type, source, recordid, fulldisplay_url, abstract}]}"
+  }
+ ],
+ "rate_limit": "同一程式內兩次請求至少間隔 1 秒",
+ "tests": "tests/test_library.py，實打上游，需要網路",
+ "related": "https://github.com/yyu0310/nccu-course-mcp"
+}
