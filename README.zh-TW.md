@@ -129,3 +129,7 @@ uv venv && uv pip install -e ".[test]"
 - 收錄範圍取決於政大訂了什麼。查得到表示圖書館有這筆書目。有些版次或年份線上讀不到。
 - 限流只管同一個程式。同時開兩個，各自算各自的。
 
+## 相關專案
+
+- [nccu-course-mcp](https://github.com/yyu0310/nccu-course-mcp)：查政大課程、檢查衝堂、讀教學大綱。
+
