@@ -145,3 +145,7 @@ Any field can be empty.
 
 - [nccu-course-mcp](https://github.com/yyu0310/nccu-course-mcp): search NCCU course listings, check timetable conflicts, read syllabi.
 
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE). Free for personal study, academic
+research and other noncommercial use. Commercial use is not allowed.
