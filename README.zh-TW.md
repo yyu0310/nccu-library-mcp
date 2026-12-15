@@ -16,3 +16,14 @@
 
 ![在終端機跑 nccu-library search](docs/demo.png)
 
+## 用途
+
+| 你想 | 跟 Agent 說，或自己跑 |
+|---|---|
+| 查圖書館有沒有某本書 | `nccu-library search "台灣公司治理雙年報"` |
+| 看論文題目有沒有人做過 | `nccu-library search "audit quality spillover" --sort date` |
+| 從剪報或引用找報紙原文 | `nccu-library search "Disney lines up defence against Comcast"` |
+| 核對參考文獻的刊名、卷期、日期 | 搜標題，看 `ispartof` 和 `date` |
+
+用瀏覽器開 `fulldisplay_url`，登入後按圖書館頁面上的「線上可獲得」讀全文。
+
