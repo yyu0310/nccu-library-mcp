@@ -30,6 +30,17 @@ the same first three records:
 
 ![The same search on the NCCU library website](docs/web-search.png)
 
+## Two ways to use it
+
+| You use | You install | |
+|---|---|---|
+| **Claude Code** | the `nccu-library` CLI and a skill | Recommended, no MCP setup |
+| Claude Desktop or another MCP client | the MCP server | Works with any app that supports local MCP servers |
+
+In Claude Code the agent runs the CLI and reads only the records it needs. The
+skill tells Claude the CLI exists, so it reaches for it whenever you ask about
+the NCCU library. Steps for both are under [Install](#install).
+
 ## What it's for
 
 | You want to | Ask your agent, or run |
