@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nccu-library-mcp"
+version = "0.1.0"
+description = "Search the NCCU library catalog (Primo) from a CLI or an MCP client"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE"]
+dependencies = ["mcp>=1.2.0,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+nccu-library-mcp = "nccu_library_mcp.server:main"
+nccu-library = "nccu_library_mcp.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nccu_library_mcp"]

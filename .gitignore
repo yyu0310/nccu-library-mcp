@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.env*
+*.log
+工作日誌.md
+uv.lock
+驗收紀錄/
