@@ -34,12 +34,12 @@ the same first three records:
 
 | You use | You install | |
 |---|---|---|
-| **Claude Code** | the `nccu-library` CLI and a skill | Recommended, no MCP setup |
+| **Claude Code** | the `nccu-library` CLI and a skill | Recommended, three commands to install |
 | Claude Desktop or another MCP client | the MCP server | Works with any app that supports local MCP servers |
 
-In Claude Code the agent runs the CLI and reads only the records it needs. The
-skill tells Claude the CLI exists, so it reaches for it whenever you ask about
-the NCCU library. Steps for both are under [Install](#install).
+In Claude Code the agent runs the CLI and reads the records it prints. The
+skill gives Claude the command and the search wording rules, so Claude calls
+`nccu-library` when you ask about the NCCU library. Steps for both are under [Install](#install).
 
 ## What it's for
 
@@ -70,8 +70,9 @@ More recipes in [QUERY_GUIDE.md](QUERY_GUIDE.md).
 
 > Set up this tool for me https://github.com/yyu0310/nccu-library-mcp and read its README first
 
-Setup needs no password, so the agent can do every step. The tool
-runs on your own computer, so the claude.ai web app and the mobile app can't use it.
+Setup needs no password, and the agent can run every step below. Install it on
+the computer where you run Claude Code or Claude Desktop. The claude.ai website
+and the mobile app have no local program to run.
 
 **Step 0: make sure [uv](https://docs.astral.sh/uv/) exists.** Run `uv --version`.
 If it's missing:
@@ -93,7 +94,7 @@ curl -fsSL https://raw.githubusercontent.com/yyu0310/nccu-library-mcp/main/skill
 ```
 
 Restart Claude Code and ask something like "政大圖書館有沒有收 Duguay 2020 那篇審計外溢的論文".
-The skill tells Claude the `nccu-library` command exists and how to word searches.
+The skill gives Claude the `nccu-library` command and the search wording rules.
 
 Run it yourself:
 
@@ -155,7 +156,7 @@ Any field can be empty.
 - Working papers that only exist on SSRN are not in the catalog.
 - Records come from what NCCU subscribes to. A hit means the library has a
   record for the item. Some editions or years may still be missing online.
-- Single process rate limit only. Two copies running at once each keep their own limit.
+- The cap is one request per second for each running process. Two processes at the same time each keep that cap.
 
 ## Related
 
