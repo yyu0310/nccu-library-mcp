@@ -25,3 +25,15 @@ This is a personal project with no affiliation to NCCU.
 
 ![nccu-library search in a terminal](docs/demo.png)
 
+## What it's for
+
+| You want to | Ask your agent, or run |
+|---|---|
+| Check whether the library has a book | `nccu-library search "台灣公司治理雙年報"` |
+| See what's already published on your thesis topic | `nccu-library search "audit quality spillover" --sort date` |
+| Find a newspaper article from a clipping or a citation | `nccu-library search "Disney lines up defence against Comcast"` |
+| Confirm a reference's journal, volume and date | search its title, read `ispartof` and `date` |
+
+Open `fulldisplay_url` in your browser, sign in, and use the library's own
+"available online" link to read the full text.
+
