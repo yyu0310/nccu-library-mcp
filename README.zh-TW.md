@@ -27,3 +27,10 @@
 
 用瀏覽器開 `fulldisplay_url`，登入後按圖書館頁面上的「線上可獲得」讀全文。
 
+## 搜尋提醒
+
+- **一次放 3 到 5 個英文詞。** 每個詞都要出現才算命中，詞太多會變 0 筆。0 筆時先刪詞，或換一組詞再查。報紙標題例外，用標題裡的 6 到 8 個字。
+- **標題裡的 `$` 和數字拿掉。** 「Comcast launches $54.6bn hostile bid for Disney」改查「Comcast launches hostile bid Disney」。自己補的年份，例如 2004，可以留著。
+
+更多查法見 [QUERY_GUIDE.md](QUERY_GUIDE.md)。
+
